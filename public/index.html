@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Shortener | WambuLabs</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;color:#172033;font:15px system-ui,sans-serif}
+header{background:#172554;color:white;padding:28px 24px}
+.wrap{max-width:1050px;margin:auto}
+header h1{margin:8px 0;font-size:29px}
+main{padding:24px}
+.panel{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:25px;margin-bottom:22px}
+h2{font-size:21px;margin-top:0}
+label{display:block;font-weight:600;margin:15px 0 7px}
+input{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:13px;font:inherit}
+input:focus{outline:2px solid #a5b4fc}
+button{background:#4338ca;color:white;padding:11px 18px;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#eef2ff;color:#4338ca}
+.primary{margin-top:20px}
+.muted{color:#64748b;font-size:14px}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:13px;border-bottom:1px solid #e2e8f0}
+th{background:#f8fafc;color:#64748b}
+.destination{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a{color:#4338ca}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#message:empty{display:none}
+#message{padding:14px;background:#eef2ff;color:#3730a3;border-radius:10px;margin-bottom:18px;overflow-wrap:anywhere}
+#message.error{background:#fef2f2;color:#991b1b}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:600px){main{padding:12px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<strong>WambuLabs</strong>
+<h1>URL Shortener</h1>
+<p>Create, share and track short links.</p>
+</div>
+</header>
+
+<main class="wrap">
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<section class="panel">
+<h2>Create a short URL</h2>
+
+<form id="link-form">
+<label for="url">Destination URL</label>
+<input id="url" type="url" required maxlength="2048" placeholder="https://example.com/long-address">
+
+<label for="alias">Custom alias (optional)</label>
+<input id="alias" maxlength="40" placeholder="my-link" pattern="[A-Za-z0-9_-]{3,40}">
+
+<p class="muted">Leave the alias empty to generate a random short code.</p>
+
+<button class="primary" id="submit">Shorten URL</button>
+</form>
+</section>
+
+<section class="panel">
+<div class="row">
+<h2>Your links</h2>
+<button class="secondary" id="refresh">Refresh</button>
+</div>
+
+<div class="scroll">
+<table>
+<thead>
+<tr>
+<th>Short URL</th>
+<th>Destination</th>
+<th>Clicks</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="links">
+<tr><td colspan="4" class="muted">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer>WambuLabs &middot; Express &middot; SQLite</footer>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
